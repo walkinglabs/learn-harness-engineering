@@ -307,6 +307,17 @@ function ensureMermaidObserver() {
   })
 }
 
+// Mermaid sizes each label box from the text it measures at render time.
+// Diagrams drawn before Inter has loaded get boxes sized for the fallback
+// font, and the wider Inter text is clipped. vitepress-plugin-mermaid
+// re-renders on any <html> attribute change, so flag the font load there.
+function rerenderMermaidWhenFontReady() {
+  if (typeof document === 'undefined' || !document.fonts) return
+  document.fonts.load('16px Inter').then(() => {
+    document.documentElement.dataset.mermaidFont = 'ready'
+  })
+}
+
 export default {
   extends: DefaultTheme,
   enhanceApp(ctx) {
@@ -314,6 +325,7 @@ export default {
     queueLocaleMenuDedupe()
     queueMermaidBinding()
     ensureMermaidObserver()
+    rerenderMermaidWhenFontReady()
 
     const previous = ctx.router.onAfterRouteChange
     ctx.router.onAfterRouteChange = async (to) => {
