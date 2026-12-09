@@ -995,7 +995,7 @@ export default withMermaid(
         primaryTextColor: '#1A1A1A',
         lineColor: '#B3B3B3',
         fontFamily: 'Inter, sans-serif',
-        fontSize: '18px'
+        fontSize: '16px'
       },
       flowchart: {
         nodeSpacing: 40,

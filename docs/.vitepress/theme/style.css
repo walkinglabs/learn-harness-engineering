@@ -554,10 +554,12 @@
   margin: 0 auto;
 }
 
-.vp-doc .mermaid .label,
-.vp-doc .mermaid .nodeLabel,
-.vp-doc .mermaid .edgeLabel {
-  font-size: 16px !important;
+/* Mermaid sizes label boxes off-page, with its own font size and line height.
+   Keep .vp-doc typography (16px/28px paragraphs, margins) out of the labels,
+   or the text no longer fills its box and sits off-center. */
+.vp-doc .mermaid foreignObject p {
+  margin: 0;
+  line-height: inherit;
 }
 
 .vp-doc .mermaid::after {
@@ -605,12 +607,6 @@ html:lang(zh-CN) .vp-doc .mermaid::after {
     max-width: 100% !important;
     min-width: 0;
     max-height: min(56vh, 520px) !important;
-  }
-
-  .vp-doc .mermaid .label,
-  .vp-doc .mermaid .nodeLabel,
-  .vp-doc .mermaid .edgeLabel {
-    font-size: 14px !important;
   }
 
   .vp-doc .mermaid::after {
