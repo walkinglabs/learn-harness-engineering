@@ -93,7 +93,7 @@ project/
 
 Bu benzetme veritabanı işlem yönetiminden gelir — fazla karmaşıklaştırmak gibi gelebilir ama aslında çok pratik bir çerçeve sunar:
 
-- **Atomicity (Atomik olma)**: Her "mantıksal işlem" (örneğin, "yeni uç nokta ekle ve testleri güncelle") bir git commit alır. Ortada başarısız olursa geri almak için `git stash`. Hep ya da hiç — "yarım yapılmış" olmaz.
+- **Atomicity (Atomik olma)**: Bir "mantıksal işlem" (örneğin bir uç nokta eklemek ve testlerini güncellemek) ancak tamamlanıp doğrulandıktan sonra bir bütün olarak commit edilir. Başarısız olan ya da yarıda bırakılan bir deneme kısmen birleştirilmez, atılır. Hep ya da hiç.
 - **Consistency (Tutarlılık)**: "Tutarlı durum" doğrulama yüklemlerini tanımlayın — tüm testler geçer, lint sıfır hata raporlar. Ajan her işlemden sonra doğrulama çalıştırır; tutarsız ara durumlar commit edilmez. Banka havalesi gibi — kredilendirmeden borçlandırma yapamazsınız.
 - **Isolation (İzolasyon)**: Birden fazla ajan eşzamanlı çalıştığında, durum dosyalarını yarış koşullarından kaçınmak için tasarlayın. Basit yaklaşım: her ajan kendi ilerleme dosyasını kullanır veya izolasyon için git dallarını kullanır. İki aşçı aynı tencereye eşzamanlı baharat ekleyemez — aşırı tuzlanırsa kim sorumluluk alır?
 - **Durability (Kalıcılık)**: Kritik proje bilgisi git tarafından izlenen dosyalarda yaşar. Geçici durum oturum belleğinde kalabilir, ancak oturumlar arası bilgi dosyalara kalıcılaştırılmalıdır. Kafanızdaki şey sayılmaz — yalnızca kağıttaki sayılır.
