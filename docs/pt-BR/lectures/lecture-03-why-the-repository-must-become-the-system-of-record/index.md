@@ -93,7 +93,7 @@ project/
 
 Essa analogia vem do gerenciamento de transações em bancos de dados. Pode parecer exagerado à primeira vista, mas na prática ela fornece um framework extremamente útil:
 
-- **Atomicidade (Atomicity)**: Cada “operação lógica” (por exemplo: “adicionar novo endpoint e atualizar os testes”) deve gerar um único commit git. Se algo falhar no meio do caminho, use `git stash` para voltar atrás. Tudo ou nada — nada de “meio pronto”.
+- **Atomicidade (Atomicity)**: Uma “operação lógica” (por exemplo, adicionar um endpoint e atualizar os testes dele) só vira commit, por inteiro, depois de concluída e verificada. Uma tentativa que falhou ou foi abandonada é descartada, não mesclada pela metade. Tudo ou nada.
 - **Consistência (Consistency)**: Defina predicados de verificação para um “estado consistente” — todos os testes passando, lint sem erros, etc. O agente deve executar verificações após cada operação; estados intermediários inconsistentes não devem ser commitados. Após cada operação, o sistema precisa estar em um estado verificavelmente correto.
 - **Isolamento (Isolation)**: Quando múltiplos agentes trabalham em paralelo, projete arquivos de estado de forma a evitar condições de corrida. Uma abordagem simples: cada agente utiliza seu próprio arquivo de progresso, ou cada um trabalha em uma branch git separada. Escritas concorrentes no mesmo arquivo são uma fonte comum de problemas.
 - **Durabilidade (Durability)**: Conhecimento crítico do projeto deve viver em arquivos versionados pelo git. Estado temporário pode permanecer apenas na memória da sessão, mas qualquer conhecimento que precise sobreviver entre sessões deve ser escrito em arquivos. O que está apenas na sua cabeça não conta — só o que foi registrado conta.
