@@ -51,9 +51,12 @@ def tests_pass(code: str) -> bool:
 
 def verify(state: GraphState) -> dict:
     # agent node: independent review + run tests (must NOT share the implementer's context)
-    review = call_model("You are an independent reviewer", f"Review this code: {state['code']}")
+    review = call_model(
+        "You are an independent reviewer. Reply with only 'approved' or 'rejected'.",
+        f"Review this code: {state['code']}",
+    )
     passed = tests_pass(state["code"])
-    verdict = "pass" if passed and "approved" in review else "fail"
+    verdict = "pass" if passed and review.strip().lower() == "approved" else "fail"
     return {"review": verdict}
 
 
@@ -66,9 +69,7 @@ def merge(state: GraphState) -> dict:
 # ---------- Step 4: Write the routing rules (the most important step) ----------
 
 def route_after_verify(state: GraphState) -> str:
-    if state["review"] == "fail":
-        return "implement"      # verify failed → back to implement
-    return "merge"              # verify passed → merge
+    return "merge" if state["review"] == "pass" else "implement"
 
 
 # ---------- Step 3: Wire the edges ----------

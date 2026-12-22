@@ -51,9 +51,12 @@ def tests_pass(code: str) -> bool:
 
 def verify(state: GraphState) -> dict:
     # agent 节点：独立审查 + 跑测试（注意：不能和实现共用同一个 context）
-    review = call_model("你是独立审查 agent", f"审查这段代码：{state['code']}")
+    review = call_model(
+        "你是独立审查 agent。只回复“通过”或“不通过”。",
+        f"审查这段代码：{state['code']}",
+    )
     passed = tests_pass(state["code"])
-    verdict = "pass" if passed and "通过" in review else "fail"
+    verdict = "pass" if passed and review.strip() == "通过" else "fail"
     return {"review": verdict}
 
 
@@ -66,9 +69,7 @@ def merge(state: GraphState) -> dict:
 # ---------- 第四步：写路由规则（最关键的一步） ----------
 
 def route_after_verify(state: GraphState) -> str:
-    if state["review"] == "fail":
-        return "implement"      # 验证失败 → 回到实现
-    return "merge"              # 验证通过 → 合并
+    return "merge" if state["review"] == "pass" else "implement"
 
 
 # ---------- 第三步：连边 ----------
