@@ -14,11 +14,13 @@
     "lecture:run": "tsx",
     "anchors:build": "node --import tsx scripts/build-anchor-map.ts",
     "anchors:check": "node --import tsx scripts/validate-anchors.ts",
+    "lint:mermaid": "mermaid-lint",
     "screenshots:readme": "node --import tsx scripts/capture-readme-screenshots.ts",
     "pdf:export": "node --import tsx scripts/build-course-pdfs.ts",
     "pdf:build": "npm run docs:build && npm run pdf:export"
   },
   "devDependencies": {
+    "@mermaid-lint/cli": "^0.86.2",
     "mermaid": "^11.14.0",
     "pdf-lib": "^1.17.1",
     "playwright": "^1.59.1",
