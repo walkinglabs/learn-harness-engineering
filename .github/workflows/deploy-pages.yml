@@ -41,6 +41,9 @@ jobs:
       - name: Check heading anchor map
         run: npm run anchors:check
 
+      - name: Check Mermaid diagrams parse
+        run: npm run lint:mermaid
+
       - name: Build with VitePress
         run: npm run docs:build
 
