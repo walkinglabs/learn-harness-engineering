@@ -20,7 +20,7 @@
     "pdf:build": "npm run docs:build && npm run pdf:export"
   },
   "devDependencies": {
-    "@mermaid-lint/cli": "^0.86.3",
+    "@mermaid-lint/cli": "^0.88.0",
     "mermaid": "^11.14.0",
     "pdf-lib": "^1.17.1",
     "playwright": "^1.59.1",
