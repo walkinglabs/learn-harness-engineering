@@ -111,10 +111,10 @@ Ikka aniq stsenariyni solishtiraylik.
 ```mermaid
 flowchart TD
     You["Siz"] -->|"Qoʻlda koʻrsatma terish"| Agent["AI Agent"]
-    Agent -->"Natija chiqarish"| Result["Kod / testlar / hujjatlar"]
-    Result -->"Siz tekshirib koʻrasiz"| You
-    You -->"Qoniqmangizda, koʻrsatmani oʻzgartiring"| Agent
-    You -->"Qoniqganingizda, keyingi vazifaga oʻting"| You
+    Agent -->|"Natija chiqarish"| Result["Kod / testlar / hujjatlar"]
+    Result -->|"Siz tekshirib koʻrasiz"| You
+    You -->|"Qoniqmangizda, koʻrsatmani oʻzgartiring"| Agent
+    You -->|"Qoniqganingizda, keyingi vazifaga oʻting"| You
 ```
 
 Sizda toʻliq harness bor: `AGENTS.md` agentga loyiha qoidalarini aytadi, `feature_list.json` skopni cheklaydi, `init.sh` mos keluvchi muhitni taʼminlaydi, `claude-progress.md` jarayonni yozib boradi. **Ammo har bir qadam hali ham sizning qoʻlda boshlashingizni talab qiladi.** Bir funksiyani tugating, jarayon faylini oʻqing, keyin nima qilishni oʻylang, koʻrsatmani tering. Siz butun ish jarayonining dvigatelisiz.
@@ -128,10 +128,10 @@ flowchart TD
         Discover --> Dispatch["Tayinlash<br/>Sub-agentni ishga tushirish"]
         Dispatch --> Verify["Tekshirish<br/>Testlar / lint / Mustaqil koʻzguvchi agent"]
         Verify --> Persist["Holatni saqlash<br/>Jarayonni yangilash / Commit / PR ochish"]
-        Persist -->"Ish qolgan"| Discover
-        Persist -->"Tugadi yoki tiqilib qoldi"| Inbox["Koʻrib chiqish qutingizga yuborish"]
+        Persist -->|"Ish qolgan"| Discover
+        Persist -->|"Tugadi yoki tiqilib qoldi"| Inbox["Koʻrib chiqish qutingizga yuborish"]
     end
-    Inbox -->"Siz faqat qarorlar qabul qilasiz"| You["Siz"]
+    Inbox -->|"Siz faqat qarorlar qabul qilasiz"| You["Siz"]
 ```
 
 Siz endi koʻrsatmalar teramaysiz. Siz loyihalagan tizim ishni topadi, uni joʻnatadi, natijalarni tekshiradi, holatni yozadi va keyingi qadamga qaror qiladi. Sizning ishingiz uchta narsaga qisqaradi: **boshlashdan oldin maqsad va toʻxtash shartini belgilash, tugagandan keyin natijani koʻrib chiqish va tizim yoʻldan chiqganda qoidalarni tuzatish.** Qulay "toʻgʻri prompt yozish" dan "toʻgʻri loop loyihalash" ga oʻtadi.
@@ -232,8 +232,8 @@ Klassik uchta role boʻlinishi:
 flowchart LR
     Explorer["Explorer Agent<br/>Kod bazasini oʻqish, muammolarni aniqlash"] --> Implementer["Implementer Agent<br/>Tuzatish yozish, testlar yozish"]
     Implementer --> Verifier["Verifier Agent<br/>Mustaqil koʻrib chiqish, tekshirishni ishga tushirish"]
-    Verifier -->"Muvaffaqiyatsizlik"| Implementer
-    Verifier -->"Muvaffaqiyat"| Output["Natija"]
+    Verifier -->|"Muvaffaqiyatsizlik"| Implementer
+    Verifier -->|"Muvaffaqiyat"| Output["Natija"]
 ```
 
 Claude Codeʼning `/goal` ini kapotylda bu ishlaydi — yangi, mustaqil sessiya loop ni toʻxtatish kerak yoki yoʻqligiga qaror qiladi, ishni qilgan sessiya emas. Bu **generator/evaluator separation (generator/evaluator boʻlinishi)** deb ataladi va bu loop dizaynidagi yagona eng muhim ishonchlilik kafolati.
@@ -257,12 +257,12 @@ flowchart TD
     Triage --> Fork["Har bir amalga oshiriladigan element uchun<br/>Izolyatsiyalangan Worktree ni fork qiling"]
     Fork --> Implement["Implementer sub-agent<br/>Tuzatish + testlarni yozish"]
     Implement --> Verify["Verifier sub-agent<br/>Mustqil testlar + lint + koʻrib chiqish"]
-    Verify -->"Muvaffaqiyatsizlik"| Retry["Qayta urinish navbati<br/>Boshqa usul sinab koʻring"]
+    Verify -->|"Muvaffaqiyatsizlik"| Retry["Qayta urinish navbati<br/>Boshqa usul sinab koʻring"]
     Retry --> Implement
-    Verify -->"Muvaffaqiyat"| PR["Konnektor: PR oching<br/>Issue'ni bogʻlash, jarayon faylini yangilash"]
+    Verify -->|"Muvaffaqiyat"| PR["Konnektor: PR oching<br/>Issue'ni bogʻlash, jarayon faylini yangilash"]
     PR --> Memory["Tashqi holatga yozish<br/>claude-progress.md ni yangilash<br/>Ushbu raund natijalarini yozish"]
-    Memory -->"Ish qolgan"| Fork
-    Memory -->"Hammasi tugadi yoki tiqilib qoldi"| Inbox["Natijalar Triage qutingizga tushadi<br/>Koʻrib chiqishingizni kutmoqda"]
+    Memory -->|"Ish qolgan"| Fork
+    Memory -->|"Hammasi tugadi yoki tiqilib qoldi"| Inbox["Natijalar Triage qutingizga tushadi<br/>Koʻrib chiqishingizni kutmoqda"]
 ```
 
 Bu endi bitta agent ishlash emas. Bu har ertalab uygʻonib, oʻzi yerni supurib, eʼtiboringizga chiqadigan narsalarni oldingizga qoʻyadigan doimiy ishlaydigan tizim. Sizning rolingiz quyidagicha boʻladi: **qutik tarkibini koʻrib chiqish, qarorlar qabul qilish va tizim qila olmaydigan naqshni koʻrganingizda, skill va qoidalarni takomillashtirish.**

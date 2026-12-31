@@ -44,7 +44,7 @@ flowchart LR
     Agent --> Verifier["Oʻsha bandning (item) tekshiruv buyrugʻini ishga tushirish"]
     Verifier -->|oʻtdi| Passing["Uni passing (oʻtdi) deb belgilash<br/>va dalilini (evidence) yozish"]
     Verifier -->|yiqildi| Active["Uni active (faol) qilib qoldirish"]
-    Verifier -->|qaramlik (dependency) muammosi| Blocked["Uni blocked (toʻsilgan) deb belgilash"]
+    Verifier -->|"qaramlik (dependency) muammosi"| Blocked["Uni blocked (toʻsilgan) deb belgilash"]
     Passing --> Handoff["Topshirish eslatmasi<br/>va joriy jarayonni yangilash"]
     Active --> Agent
 ```
